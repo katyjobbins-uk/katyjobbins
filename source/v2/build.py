@@ -60,7 +60,7 @@ b+=band(head('Before you book')+faq([
 ('What colour will best suit me?',P('At your consultation Katy will look at the makeup colours you use now, your hair colour and your skin tone. She carries a colour palette suitable for every skin, and you’ll choose the colour together.')),
 ('Can I see your existing work?',P('Absolutely. You can browse our portfolio of past clients at your consultation. We also love to film our clients’ reactions, and there are more than 500 video reviews from clients and students on YouTube.')),
 ('What if I want something that won’t suit me?',P('Katy only accepts happy money. If she feels she can’t create the result you’re looking for, or you want something too dramatic for everyday, she’ll tell you at the consultation.'))]),'g-blush')
-b+=band('<div class="stories">'+''.join(story(C(n),0) for n in('Chelsea','Mrs Hepple','Anneisa'))+'</div>','')
+b+=band(head('What our clients say','Real clients, in their own words, after their treatments with Katy.')+'<div class="stories">'+''.join(story(C(n),0) for n in('Chelsea','Mrs Hepple','Anneisa'))+'</div>','')
 page('treatments','Brows, eyes and lips | Katy Jobbins permanent makeup','Natural hair simulation brows, safe and simple eyeliner and watercolour lip tints by Katy Jobbins in Sussex.',b+consult('g-mint','f1'),'g-rose')
 
 # ---------- paramedical
