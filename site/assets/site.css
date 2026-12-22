@@ -237,3 +237,7 @@ input:not([type=checkbox],[type=radio]){display:block;width:100%;margin-top:6px;
 .hero .art .photo,.pair img,.lead-img img{box-sizing:border-box;border-radius:26px;border:8px solid #fff;box-shadow:14px 14px 0 rgba(242,127,165,.55),var(--shadow)}
 .pair{gap:26px;padding:0 14px 14px 0}
 @media(max-width:760px){.hero .art:has(.photo){padding:16px 34px 34px 20px}.hero .art .photo,.pair img,.lead-img img{border-width:6px;box-shadow:10px 10px 0 rgba(242,127,165,.55),var(--shadow)}}
+/* home hero: the three treatments highlighted one after another */
+mark.hl{color:inherit;background:linear-gradient(transparent 38%,#F9A8C3 38% 94%,transparent 94%) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px;animation:hl .7s cubic-bezier(.3,.7,.3,1) forwards;animation-delay:calc(.7s + var(--i)*.75s)}
+@keyframes hl{to{background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){mark.hl{animation:none;background-size:100% 100%}}
