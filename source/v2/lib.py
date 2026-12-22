@@ -80,7 +80,7 @@ def page(slug,title,desc,body,g):
     train=slug in('training','salon-owners','mums','new-career','retraining','good-fit','reviews')
     out=f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{html.escape(desc,True)}">
-<link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"></head><body>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"></head><body>
 {defs()}<a class="skip" href="#main">Skip to content</a>
 <header class="top {g}"><div class="in"><a class="brand" href="index.html">Katy Jobbins</a><nav class="nav" id="nav" aria-label="Main">{nav(slug)}</nav><a class="btn sm" href="{'#options' if train else '#consultation' if slug!='contact' else f'tel:{TEL}'}">{'Get course options' if train else 'Free consultation' if slug!='contact' else 'Call the clinic'}</a><button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 1.5h26M5 8h21M0 14.5h26" stroke="currentColor" stroke-width="2.4"/></svg></button></div></header>
 <main id="main">{body}</main>
