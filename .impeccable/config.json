@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/reviews.html"
+        ],
+        "createdAt": "2026-12-22T15:20:19.251Z",
+        "reason": "Full-bleed .hero/.band sections; content is inset by the .in container (min 20px each side) and band padding-block, verified in screenshots at 1440 and 390px"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-12-22T15:45:13.441Z",
+        "reason": "User asked for a warm, friendly look; cream/peach/plum palette is the brief"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-12-22T15:45:13.818Z",
+        "reason": "Neutral plum-tinted elevation shadow on the dropdown menu, not a chromatic glow"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-12-22T16:33:14.933Z",
+        "reason": "Fires on full-bleed .band/.hero sections whose content is inset by .in; real padding verified in screenshots"
+      }
+    ]
+  }
+}
