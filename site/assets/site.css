@@ -51,7 +51,7 @@ img{max-width:100%;height:auto;display:block}
 .copy .lead{margin-top:1.7rem;max-width:36ch}
 .note,.wins{margin-top:1.8rem;font-size:1rem;max-width:44ch}.wins span{font-weight:700;display:block}
 .lipnavy{--lip:var(--blush)}
-.hero.long h1{font-size:clamp(2.6rem,5vw,5rem)}
+.hero.long h1{font-size:clamp(2.6rem,5vw,5rem)}.hero.home h1{font-size:clamp(2.6rem,4.3vw,4.4rem)}@media(min-width:761px){.hero.home .copy{width:min(52%,720px)}}
 @media(prefers-reduced-motion:no-preference){
  .hero .ink{animation:draw 1.5s cubic-bezier(.6,.1,.2,1) both}.hero .art .face{animation:draw 1.5s cubic-bezier(.6,.1,.2,1) both}
  @keyframes draw{from{clip-path:polygon(0 0,0 0,-60% 100%,-60% 100%)}to{clip-path:polygon(0 0,170% 0,110% 100%,0 100%)}}
