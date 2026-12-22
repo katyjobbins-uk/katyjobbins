@@ -81,7 +81,7 @@ img.face{object-fit:cover;height:auto}.canvas img.face,.canvas.solo img.face,.ch
 .feats li{padding:1.15rem 0}.feats b{display:block;font:600 clamp(1.2rem,1.6vw,1.4rem)/1.25 Figtree,"Helvetica Neue",Arial,sans-serif;margin-bottom:.35rem;font-variation-settings:'opsz' 16}
 .play+h3{margin-top:1.6rem}.nw{white-space:nowrap}p+.list{margin-top:1.6rem}.stories+.btns{margin-top:1.2rem}
 /* photos cut like Katy's three panel canvases */
-.split3 img{width:100%;aspect-ratio:1/1.02;object-fit:cover;-webkit-mask:linear-gradient(90deg,#000 32.3%,transparent 0 33.9%,#000 0 66.1%,transparent 0 67.7%,#000 0);mask:linear-gradient(90deg,#000 32.3%,transparent 0 33.9%,#000 0 66.1%,transparent 0 67.7%,#000 0)}
+.split3{position:relative;padding:0 14px 14px 0}.split3::before{content:"";position:absolute;inset:14px 0 0 14px;border-radius:26px;background:var(--pink);opacity:.55}.split3 img{position:relative;display:block;width:100%;aspect-ratio:1/1.02;object-fit:cover;border-radius:26px;border:8px solid #fff;box-shadow:var(--shadow)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.pair img{border-radius:14px;width:100%;height:100%;object-fit:cover;max-height:520px}
 .canvases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .canvas{display:flex;flex-direction:column;text-decoration:none;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow)}
