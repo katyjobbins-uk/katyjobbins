@@ -238,9 +238,9 @@ input:not([type=checkbox],[type=radio]){display:block;width:100%;margin-top:6px;
 .pair{gap:26px;padding:0 14px 14px 0}
 @media(max-width:760px){.hero .art:has(.photo){padding:16px 34px 34px 20px}.hero .art .photo,.pair img,.lead-img img{border-width:6px;box-shadow:10px 10px 0 var(--offset),var(--shadow)}}
 /* home hero: the three treatments highlighted one after another */
-mark.hl{color:inherit;background:linear-gradient(transparent 38%,var(--hl) 38% 94%,transparent 94%) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px;animation:hl .7s cubic-bezier(.3,.7,.3,1) forwards;animation-delay:calc(.7s + var(--i)*.75s)}
-@keyframes hl{to{background-size:100% 100%}}
-@media (prefers-reduced-motion:reduce){mark.hl{animation:none;background-size:100% 100%}}
+mark.hl{background:none;color:inherit;animation:hl .6s ease-out forwards;animation-delay:calc(.7s + var(--i)*.75s)}
+@keyframes hl{to{color:var(--purple)}}
+@media (prefers-reduced-motion:reduce){mark.hl{animation:none;color:var(--purple)}}
 @media (prefers-reduced-motion:reduce){.list li{transition:none}.list li:hover{transform:none}}
 .prose video.clip{display:block;width:100%;max-width:640px;max-height:78vh;margin:1.4rem 0;border-radius:var(--radius);background:var(--navy);box-shadow:var(--shadow)}
 .prose .cards{width:min(1180px,calc(100vw - 40px));display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin:1.6rem 0;align-items:start}.prose .cards p{margin:0}.prose .cards img{display:block;width:100%;height:auto;margin:0;border-radius:14px;border:6px solid #fff;box-shadow:var(--shadow)}
