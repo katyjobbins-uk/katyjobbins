@@ -1,5 +1,5 @@
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--tiffany:#CBE1DC;--mint:#E8F3F0;--lilac:#F8E2DF;--purple:#725450;--pink:#D1A7A3;--hotpink:#98736B;--pale:#FFF6F2;--cream:#FFFBF9;--card:#FFFFFF;--radius:18px;--shadow:0 14px 36px rgba(74,54,49,.10);--sage:#709490;--blush:#FEE4DB;--rose:#F3CFCB;--dusty:#D1A7A3;--brown:#4A3631;--navy:#4A3631;--bg:#fff;--fg:var(--navy);--ink:var(--navy);--lip:var(--rose);--rule:rgba(74,54,49,.2);--muted:#6B5049}
+:root{--tiffany:#A6ECE3;--mint:#DDF7F3;--lilac:#FDE1EA;--purple:#A3245A;--pink:#F27FA5;--hotpink:#D94F86;--pale:#FFF8EC;--cream:#FFFDF7;--card:#FFFFFF;--radius:18px;--shadow:0 14px 36px rgba(74,54,49,.10);--sage:#5FE6D6;--blush:#FFEDC2;--rose:#FBC4D5;--dusty:#F9B6CA;--brown:#4A3631;--navy:#4A3631;--bg:#fff;--fg:var(--navy);--ink:var(--navy);--lip:var(--rose);--rule:rgba(74,54,49,.2);--muted:#5E443E}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--navy);font:400 1.09rem/1.6 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
