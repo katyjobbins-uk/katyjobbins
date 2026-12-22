@@ -52,7 +52,7 @@ img.face{object-fit:cover;height:auto}.canvas img.face,.canvas.solo img.face,.ch
 .copy .lead{margin-top:1.7rem;max-width:36ch}
 .note,.wins{margin-top:1.8rem;font-size:1rem;max-width:44ch}.wins span{font-weight:700;display:block}
 .lipnavy{--lip:var(--blush)}
-.awards{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:540px}.awards li{border-top:2px solid currentColor;padding-top:.75rem;font-size:1rem;line-height:1.35}.awards b{display:block;font-weight:700;margin-bottom:.15rem}.awards+.note{margin-top:1rem}
+.awards{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:540px}.awards li{border-top:2px solid currentColor;padding-top:.75rem;font-size:1rem;line-height:1.35}.awards b{display:block;font-weight:700;margin-bottom:.15rem}.awards+.note{margin-top:1rem}.tstats{margin-top:clamp(56px,7vw,100px)}
 .hero.long h1{font-size:clamp(2.3rem,4.3vw,4.3rem)}.hero.home h1{font-size:clamp(2.3rem,3.8vw,3.9rem)}@media(min-width:761px){.hero.home .copy{width:min(46%,720px)}}
 @media(prefers-reduced-motion:no-preference){
  .hero .ink{animation:draw 1.5s cubic-bezier(.6,.1,.2,1) both}.hero .art .face{animation:draw 1.5s cubic-bezier(.6,.1,.2,1) both}
