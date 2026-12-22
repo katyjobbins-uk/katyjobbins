@@ -59,7 +59,7 @@ def consult(g='g-mint',f='f3'):
 def options(h='Download the latest training package options',g='g-blush',what='prices, training locations, who you’ll be training with and your full start-up kit'):
     return f'''<section class="band {g} ask" id="options"><div class="in two"><div><h2>{E(h)}</h2><p class="lead">Enter your name and email and we’ll send you our latest training package options. They include {what}, plus much, much more.</p><p>Alternatively, email {E(MAIL)} with your full name and address and we can pop a printed copy in the post for you to flick through at home.</p></div>
 {form('training-options','Training course options','Thank you. We’ve got your details and we’ll send you the training package options. If you don’t see an email, please check your spam folder.')}<h3>Send me the training options</h3>{field('Your name','text','name')}{field('Your email','email','email')}<label class="ck"><input type="checkbox" name="privacy" value="agreed" required><span>I agree to the <a href="https://permanentmakeuptraining.co.uk/privacy-policy/">privacy policy</a>.</span></label><button class="btn">Send the course options</button>{MSG}<p class="fine">If you don’t receive an email, please check your spam folder, or just give us a call on {E('01444 300157')}.</p></form></div></section>'''
-ALT={'b-2019-08-katy-jobbins-multi-award':'Katy Jobbins with one of her awards','a-2020-02-katy-with-cancer-survivor-client':'Katy with one of her pay with a smile clients','c-training-in-the-clinic':'A training session in Katy’s clinic','c-katy-in-her-clinic':'Katy Jobbins in her clinic','c-katy-at-the-hba-awards':'Katy on the red carpet at an awards night','a-2014-11-katy-jobbins-artwork-femmefatale-768x765':'Femme Fatale, a painting by Katy Jobbins','c-katy-jobbins-selfie':'Katy Jobbins'}
+ALT={'b-2019-08-katy-jobbins-multi-award':'Katy Jobbins with one of her awards','a-2020-02-katy-with-cancer-survivor-client':'Katy with one of her pay with a smile clients','c-training-in-the-clinic':'A training session in our clinic','c-katy-in-her-clinic':'Katy Jobbins in her clinic','c-katy-at-the-hba-awards':'Katy on the red carpet at an awards night','a-2014-11-katy-jobbins-artwork-femmefatale-768x765':'Femme Fatale, a painting by Katy Jobbins','c-katy-jobbins-selfie':'Katy Jobbins'}
 def hero(g,h1,lead,cta,f,pos='center',extra='',cls='',label='',fit=''):
     cls+=' panel'
     pic=img(f,label or ALT.get(f,''),'photo',True).replace('<img ',f'<img style="object-position:{pos}" ',1)
@@ -67,13 +67,13 @@ def hero(g,h1,lead,cta,f,pos='center',extra='',cls='',label='',fit=''):
 NEWS='https://permanentmakeuptraining.co.uk/news';MC='https://katyjobbinsmasterclass.com/'
 NAV=[('Treatments',[('treatments','Brows, eyes and lips'),('paramedical','Paramedical tattooing'),('gift-voucher','Gift vouchers')]),
 ('Training',[('training','How the training works'),('salon-owners','For salon owners'),('mums','For busy mums'),('new-career','For a new career'),('retraining','For retraining'),('good-fit','Are we a good fit?')]),
-('reviews','Stories'),('About Katy',[('letter','Katy’s story'),('awards','Awards and press'),('artist','Her paintings')]),('contact','Contact')]
+('reviews','Stories'),('About us',[('letter','Our story'),('awards','Awards and press'),('artist','Her paintings')]),('contact','Contact')]
 def nav(cur):
     a=lambda s,t:f'<a href="{s}.html"{" aria-current=page" if s==cur else ""}>{t}</a>';o=''
     for x,y in NAV:
         if isinstance(y,str): o+=a(x,y)
         else:
-            ex=f'<a href="{NEWS}">News</a><a href="{MC}">Online masterclass</a>' if x=='About Katy' else ''
+            ex=f'<a href="{NEWS}">News</a><a href="{MC}">Online masterclass</a>' if x=='About us' else ''
             o+=f'<details><summary{" aria-current=true" if cur in [s for s,_ in y] else ""}>{x}</summary><div class="menu">{"".join(a(*z) for z in y)}{ex}</div></details>'
     return o
 def page(slug,title,desc,body,g):
@@ -87,7 +87,7 @@ def page(slug,title,desc,body,g):
 {defs()}<a class="skip" href="#main">Skip to content</a>
 <header class="top {g}"><div class="in"><a class="brand" href="index.html"><img class="logo-navy" src="assets/img/pmta-logo-navy.webp" alt="" width="161" height="145"><img class="logo-lilac" src="assets/img/pmta-logo-lilac.webp" alt="" width="161" height="145"><span><b>Permanent Makeup Training Academy</b><small>by Katy Jobbins</small></span></a><nav class="nav" id="nav" aria-label="Main">{nav(slug)}</nav><a class="btn sm" href="{'#options' if train else '#consultation' if slug!='contact' else f'tel:{TEL}'}">{'Get course options' if train else 'Free consultation' if slug!='contact' else 'Call the clinic'}</a><button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 1.5h26M5 8h21M0 14.5h26" stroke="currentColor" stroke-width="2.4"/></svg></button></div></header>
 <main id="main">{body}</main>
-<footer class="foot g-navy">{foot}<div class="in"><p class="sign">When people feel beautiful, they do beautiful things.</p><div class="cols"><div><h2>Visit</h2><p>Permanent Makeup Training Academy<br>Unit 10, More House Business Centre<br>Ditchling Road, Wivelsfield<br>Sussex RH17 7RE</p><p><a href="tel:{TEL}">01444 300157</a><a href="mailto:{MAIL}">{MAIL}</a></p></div>{col('Treatments',h(0))}{col('Training',h(1)+[('reviews.html','Student stories')])}{col('Katy',h(3)+[(NEWS,'News'),(MC,'Online masterclass'),('contact.html','Contact')])}</div>
+<footer class="foot g-navy">{foot}<div class="in"><p class="sign">When people feel beautiful, they do beautiful things.</p><div class="cols"><div><h2>Visit</h2><p>Permanent Makeup Training Academy<br>Unit 10, More House Business Centre<br>Ditchling Road, Wivelsfield<br>Sussex RH17 7RE</p><p><a href="tel:{TEL}">01444 300157</a><a href="mailto:{MAIL}">{MAIL}</a></p></div>{col('Treatments',h(0))}{col('Training',h(1)+[('reviews.html','Student stories')])}{col('About us',h(3)+[(NEWS,'News'),(MC,'Online masterclass'),('contact.html','Contact')])}</div>
 <p class="legal"><a href="https://permanentmakeuptraining.co.uk/privacy-policy/">Privacy</a><a href="https://permanentmakeuptraining.co.uk/terms-and-conditions/">Terms</a><a href="https://www.facebook.com/Permanentmakeuptrainingacademy">Facebook</a><a href="https://www.youtube.com/channel/UCdw0hfzZ6Uc3K2VKwPvPP2g">YouTube</a><a href="https://www.linkedin.com/in/katy-jobbins-0875a246/">LinkedIn</a></p></div></footer><script src="assets/site.js"></script></body></html>'''
     # face symbols used in the footer or body must be defined on the page
     if faces:
