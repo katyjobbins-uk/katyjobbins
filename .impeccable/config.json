@@ -38,6 +38,15 @@
         ],
         "createdAt": "2026-12-22T16:33:14.933Z",
         "reason": "Fires on full-bleed .band/.hero sections whose content is inset by .in; real padding verified in screenshots"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-12-22T18:50:11.424Z",
+        "reason": "User asked for the home page client reviews as a marquee; it pauses on hover/focus, has a Pause button and stops for prefers-reduced-motion. Other pages only share the CSS."
       }
     ]
   }
