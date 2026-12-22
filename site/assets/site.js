@@ -24,8 +24,12 @@
     fb.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.f)})});more.addEventListener('click',function(){lim+=18;show()});
     var h=(window.__h||location.hash.slice(1));if(fb.some(function(b){return b.dataset.f===h})){pick(h);wall.parentNode.scrollIntoView()}else pick('all');
   }
-  // Until a form service is connected, enquiries open as an email to the academy.
-  document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){
-    e.preventDefault();var t=[];new FormData(f).forEach(function(v,k){if(v!=='on')t.push(k+': '+v)});
-    location.href='mailto:info@permanentmakeuptraining.co.uk?subject='+encodeURIComponent(f.dataset.subject)+'&body='+encodeURIComponent(t.join('\n'))})});
+  // Enquiry forms go to Netlify Forms; the visitor stays on the page and sees the result.
+  document.querySelectorAll('form[data-netlify]').forEach(function(f){f.addEventListener('submit',function(e){
+    e.preventDefault();var btn=f.querySelector('button'),msg=f.querySelector('.formmsg'),label=btn.textContent;
+    btn.disabled=true;btn.textContent='Sending…';msg.className='formmsg';msg.textContent='';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+    .then(function(r){if(!r.ok)throw r;f.reset();msg.className='formmsg ok';msg.textContent=f.dataset.done;btn.textContent='Sent'})
+    .catch(function(){btn.disabled=false;btn.textContent=label;msg.className='formmsg err';
+      msg.innerHTML='Sorry, that didn’t send. Please try again, or email <a href="mailto:info@permanentmakeuptraining.co.uk">info@permanentmakeuptraining.co.uk</a> or call <a href="tel:+441444300157">01444 300157</a>.'})})});
 })();

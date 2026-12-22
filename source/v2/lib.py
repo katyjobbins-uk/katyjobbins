@@ -31,7 +31,7 @@ def btns(*b): return '<div class="btns">'+''.join(b)+'</div>'
 def band(body,g='',id='',cls=''): return f'<section class="band {g} {cls}"{f" id={chr(34)}{id}{chr(34)}" if id else ""}><div class="in">{body}</div></section>'
 def two(a,b,cls=''): return f'<div class="two {cls}"><div>{a}</div><div>{b}</div></div>'
 def head(h,p=''): return f'<header class="head"><h2>{E(h)}</h2>{f"<p>{E(p)}</p>" if p else ""}</header>'
-def play(v,label,cls=''): return f'<a class="play {cls}" data-v="{v}" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener" aria-label="Play video: {html.escape(label,True)}"><img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="" loading="lazy"><i></i></a>'
+def play(v,label,cls=''): return f'<a class="play {cls}" data-v="{v}" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener" aria-label="Play video: {html.escape(label,True)}"><img src="assets/img/yt-{v}.webp" alt="" width="480" height="270" loading="lazy"><i></i></a>'
 def faq(items,openfirst=True): return '<div class="faq">'+''.join(f'<details{" open" if openfirst and i==0 else ""}><summary>{E(q)}</summary><div>{a if a.startswith("<") else P(a)}</div></details>' for i,(q,a) in enumerate(items))+'</div>'
 def quote(txt,who,im=''): return f'<figure class="big">{img(im,"") if im else ""}<blockquote>{esc(txt)}</blockquote><figcaption>{esc(who)}</figcaption></figure>'
 def strip(o): return re.sub(r'\s*”?\s*$','',o).strip()
@@ -44,13 +44,17 @@ def story(o,vidcard):
 def stories(tag,n=6,said=3):
     v=[o for o in S['v'] if tag in o['tags']][:n];t=[o for o in S['t'] if tag in o['tags']][:said]
     return '<div class="stories">'+''.join(story(o,1) for o in v)+''.join(story(o,0) for o in t)+'</div>'
-def field(l,t,a): return f'<label>{l}<input name="{l}" type="{t}" autocomplete="{a}" required></label>'
+def field(l,t,a): return f'<label>{l}<input name="{a}" type="{t}" autocomplete="{a}" required></label>'
+# Netlify Forms: Netlify finds these forms in the published HTML and emails each enquiry on.
+def form(name,subject,done):
+    return f'<form name="{name}" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-done="{html.escape(done,True)}"><input type="hidden" name="form-name" value="{name}"><input type="hidden" name="subject" value="{html.escape(subject,True)}"><p class="sr" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>'
+MSG='<p class="formmsg" role="status"></p>'
 def consult(g='g-mint',f='f3'):
     return f'''<section class="band {g} ask" id="consultation"><div class="in two"><div><h2>Book your free, no-obligation consultation</h2><p class="lead">Not sure which treatment is right for you? Come and have a relaxed chat with Katy at her private Sussex clinic, over a tea, coffee or herbal. You can talk through the results you’d love to achieve and the options that would suit you best.</p><p>Prefer to talk now? Call {E('01444 300157')}.</p>{face(f,'askface',fit='xMidYMin meet')}</div>
-<form data-subject="Permanent makeup consultation"><h3>Book a free consultation</h3>{field('Your name','text','name')}{field('Your email','email','email')}{field('Your phone number','tel','tel')}<button class="btn">Request my consultation</button><p class="fine">We’ll contact you soon to discuss possible appointment dates.</p></form></div></section>'''
+{form('consultation','Permanent makeup consultation','Thank you. We’ve got your details and we’ll contact you soon to discuss possible appointment dates.')}<h3>Book a free consultation</h3>{field('Your name','text','name')}{field('Your email','email','email')}{field('Your phone number','tel','tel')}<button class="btn">Request my consultation</button>{MSG}<p class="fine">We’ll contact you soon to discuss possible appointment dates.</p></form></div></section>'''
 def options(h='Download the latest training package options',g='g-blush',what='prices, training locations, who you’ll be training with and your full start-up kit'):
     return f'''<section class="band {g} ask" id="options"><div class="in two"><div><h2>{E(h)}</h2><p class="lead">Enter your name and email and we’ll send you our latest training package options. They include {what}, plus much, much more.</p><p>Alternatively, email {E(MAIL)} with your full name and address and we can pop a printed copy in the post for you to flick through at home.</p></div>
-<form data-subject="Training course options"><h3>Send me the training options</h3>{field('Your name','text','name')}{field('Your email','email','email')}<label class="ck"><input type="checkbox" required><span>I agree to the <a href="https://permanentmakeuptraining.co.uk/privacy-policy/">privacy policy</a>.</span></label><button class="btn">Send the course options</button><p class="fine">If you don’t receive an email, please check your spam folder, or just give us a call on {E('01444 300157')}.</p></form></div></section>'''
+{form('training-options','Training course options','Thank you. We’ve got your details and we’ll send you the training package options. If you don’t see an email, please check your spam folder.')}<h3>Send me the training options</h3>{field('Your name','text','name')}{field('Your email','email','email')}<label class="ck"><input type="checkbox" name="privacy" value="agreed" required><span>I agree to the <a href="https://permanentmakeuptraining.co.uk/privacy-policy/">privacy policy</a>.</span></label><button class="btn">Send the course options</button>{MSG}<p class="fine">If you don’t receive an email, please check your spam folder, or just give us a call on {E('01444 300157')}.</p></form></div></section>'''
 def hero(g,h1,lead,cta,f,box=None,extra='',cls='',label='',fit='xMidYMid slice'):
     cls+='' if f=='f2' else ' panel'
     return f'<section class="hero {g} {cls}"><div class="art">{face(f,"",box,label,fit)}</div><div class="in"><div class="copy"><h1>{h1}</h1><p class="lead">{E(lead)}</p>{btns(*cta)}{extra}</div></div></section>'
@@ -73,7 +77,7 @@ def page(slug,title,desc,body,g):
     train=slug in('training','salon-owners','mums','new-career','retraining','good-fit','reviews')
     out=f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{html.escape(desc,True)}">
-<link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"></head><body>
+<link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"></head><body>
 {defs()}<a class="skip" href="#main">Skip to content</a>
 <header class="top {g}"><div class="in"><a class="brand" href="index.html">Katy Jobbins</a><nav class="nav" id="nav" aria-label="Main">{nav(slug)}</nav><a class="btn sm" href="{'#options' if train else '#consultation' if slug!='contact' else f'tel:{TEL}'}">{'Get course options' if train else 'Free consultation' if slug!='contact' else 'Call the clinic'}</a><button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 1.5h26M5 8h21M0 14.5h26" stroke="currentColor" stroke-width="2.4"/></svg></button></div></header>
 <main id="main">{body}</main>
