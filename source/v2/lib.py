@@ -22,6 +22,7 @@ def face(n,cls='',box=None,label='',fit='xMidYMid slice'):
     a=f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
     return f'<svg class="face {cls}" viewBox="{vb}" preserveAspectRatio="{fit}" {a}><use href="#{n}" width="{f["w"]}" height="{f["h"]}"/></svg>'
 def defs():
+    if not faces: return ''
     o=''.join(f'<symbol id="{n}" viewBox="0 0 {F[n]["w"]} {F[n]["h"]}"><path class="ink" fill-rule="evenodd" d="{F[n]["ink"]}"/>{lips(n)}</symbol>' for n in sorted(faces))
     faces.clear();return f'<svg width="0" height="0" style="position:absolute" aria-hidden="true">{o}</svg>'
 def P(*a): return ''.join(f'<p>{E(x)}</p>' for x in a)
@@ -53,14 +54,16 @@ def form(name,subject,done):
     return f'<form name="{name}" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-done="{html.escape(done,True)}"><input type="hidden" name="form-name" value="{name}"><input type="hidden" name="subject" value="{html.escape(subject,True)}"><p class="sr" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>'
 MSG='<p class="formmsg" role="status"></p>'
 def consult(g='g-mint',f='f3'):
-    return f'''<section class="band {g} ask" id="consultation"><div class="in two"><div><h2>Book your free, <span class="nw">no-obligation</span> consultation</h2><p class="lead">Not sure which treatment is right for you? Come and have a relaxed chat with Katy at her private Sussex clinic, over a tea, coffee or herbal. You can talk through the results you’d love to achieve and the options that would suit you best.</p><p>Prefer to talk now? Call {E('01444 300157')}.</p>{face(f,'askface',fit='xMidYMin meet')}</div>
+    return f'''<section class="band {g} ask" id="consultation"><div class="in two"><div><h2>Book your free, <span class="nw">no-obligation</span> consultation</h2><p class="lead">Not sure which treatment is right for you? Come and have a relaxed chat with Katy at her private Sussex clinic, over a tea, coffee or herbal. You can talk through the results you’d love to achieve and the options that would suit you best.</p><p>Prefer to talk now? Call {E('01444 300157')}.</p></div>
 {form('consultation','Permanent makeup consultation','Thank you. We’ve got your details and we’ll contact you soon to discuss possible appointment dates.')}<h3>Book a free consultation</h3>{field('Your name','text','name')}{field('Your email','email','email')}{field('Your phone number','tel','tel')}<button class="btn">Request my consultation</button>{MSG}<p class="fine">We’ll contact you soon to discuss possible appointment dates.</p></form></div></section>'''
 def options(h='Download the latest training package options',g='g-blush',what='prices, training locations, who you’ll be training with and your full start-up kit'):
     return f'''<section class="band {g} ask" id="options"><div class="in two"><div><h2>{E(h)}</h2><p class="lead">Enter your name and email and we’ll send you our latest training package options. They include {what}, plus much, much more.</p><p>Alternatively, email {E(MAIL)} with your full name and address and we can pop a printed copy in the post for you to flick through at home.</p></div>
 {form('training-options','Training course options','Thank you. We’ve got your details and we’ll send you the training package options. If you don’t see an email, please check your spam folder.')}<h3>Send me the training options</h3>{field('Your name','text','name')}{field('Your email','email','email')}<label class="ck"><input type="checkbox" name="privacy" value="agreed" required><span>I agree to the <a href="https://permanentmakeuptraining.co.uk/privacy-policy/">privacy policy</a>.</span></label><button class="btn">Send the course options</button>{MSG}<p class="fine">If you don’t receive an email, please check your spam folder, or just give us a call on {E('01444 300157')}.</p></form></div></section>'''
-def hero(g,h1,lead,cta,f,box=None,extra='',cls='',label='',fit='xMidYMid slice'):
-    cls+='' if f=='f2' else ' panel'
-    return f'<section class="hero {g} {cls}"><div class="art">{face(f,"",box,label,fit)}</div><div class="in"><div class="copy"><h1>{h1}</h1><p class="lead">{E(lead)}</p>{btns(*cta)}{extra}</div></div></section>'
+ALT={'b-2019-08-katy-jobbins-multi-award':'Katy Jobbins with one of her awards','a-2020-02-katy-with-cancer-survivor-client':'Katy with one of her pay with a smile clients','c-training-in-the-clinic':'A training session in Katy’s clinic','c-katy-in-her-clinic':'Katy Jobbins in her clinic','c-katy-at-the-hba-awards':'Katy on the red carpet at an awards night','a-2014-11-katy-jobbins-artwork-femmefatale-768x765':'Femme Fatale, a painting by Katy Jobbins','c-katy-jobbins-selfie':'Katy Jobbins'}
+def hero(g,h1,lead,cta,f,pos='center',extra='',cls='',label='',fit=''):
+    cls+=' panel'
+    pic=img(f,label or ALT.get(f,''),'photo',True).replace('<img ',f'<img style="object-position:{pos}" ',1)
+    return f'<section class="hero {g} {cls}"><div class="art">{pic}</div><div class="in"><div class="copy"><h1>{h1}</h1><p class="lead">{E(lead)}</p>{btns(*cta)}{extra}</div></div></section>'
 NEWS='https://permanentmakeuptraining.co.uk/news';MC='https://katyjobbinsmasterclass.com/'
 NAV=[('Treatments',[('treatments','Brows, eyes and lips'),('paramedical','Paramedical tattooing'),('gift-voucher','Gift vouchers')]),
 ('Training',[('training','How the training works'),('salon-owners','For salon owners'),('mums','For busy mums'),('new-career','For a new career'),('retraining','For retraining'),('good-fit','Are we a good fit?')]),
@@ -76,7 +79,7 @@ def nav(cur):
 def page(slug,title,desc,body,g):
     col=lambda t,l:f'<div><h2>{t}</h2>{"".join(f"<a href={chr(34)}{s}{chr(34)}>{n}</a>" for s,n in l)}</div>'
     h=lambda i:[(s+'.html',n) for s,n in NAV[i][1]]
-    foot=face('f2','footface',fit='xMaxYMax meet')
+    foot=''
     train=slug in('training','salon-owners','mums','new-career','retraining','good-fit','reviews')
     out=f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{html.escape(desc,True)}">
