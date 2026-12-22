@@ -225,3 +225,10 @@ input:not([type=checkbox],[type=radio]){display:block;width:100%;margin-top:6px;
 .marquee{padding-bottom:56px}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mq-grp[aria-hidden]{display:none}.mq-pause{display:none}}
+/* audience cards: panels tinted from each photo's backdrop */
+.choose a span{color:var(--navy);flex:1}
+.choose a[href^="salon-owners"] span{background:#FFE3A3}
+.choose a[href^="mums"] span{background:#F7CDD0}
+.choose a[href^="new-career"] span{background:#FDCFDD}
+.choose a[href^="retraining"] span{background:#BDF1EB}
+.choose a:hover b{text-decoration-color:currentColor}
