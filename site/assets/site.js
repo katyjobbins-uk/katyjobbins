@@ -19,7 +19,7 @@
     var all=[].slice.call(wall.children),fb=[].slice.call(document.querySelectorAll('[data-f]')),more=document.getElementById('more'),cur='all',lim=18;
     var show=function(){var m=all.filter(function(x){return cur==='all'||x.dataset.t.split(' ').indexOf(cur)>-1});
       all.forEach(function(x){x.hidden=true});m.slice(0,lim).forEach(function(x){x.hidden=false});more.hidden=m.length<=lim;
-      document.querySelector('.count').textContent=m.length+(m.length===1?' story':' stories')};
+      var u=wall.dataset.unit||'story';document.querySelector('.count').textContent=m.length+' '+(m.length===1?u:(u==='story'?'stories':u+'s'))};
     var pick=function(f){cur=f;lim=18;fb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});show()};
     fb.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.f)})});more.addEventListener('click',function(){lim+=18;show()});
     var h=(window.__h||location.hash.slice(1));if(fb.some(function(b){return b.dataset.f===h})){pick(h);wall.parentNode.scrollIntoView()}else pick('all');
