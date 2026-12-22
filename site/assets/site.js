@@ -33,3 +33,4 @@
     .catch(function(){btn.disabled=false;btn.textContent=label;msg.className='formmsg err';
       msg.innerHTML='Sorry, that didn’t send. Please try again, or email <a href="mailto:info@permanentmakeuptraining.co.uk">info@permanentmakeuptraining.co.uk</a> or call <a href="tel:+441444300157">01444 300157</a>.'})})});
 })();
+document.querySelectorAll('.mq-pause').forEach(b=>b.addEventListener('click',()=>{const m=b.closest('.marquee'),p=m.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.textContent=p?'Play':'Pause'}));
