@@ -25,8 +25,8 @@ The redesigned website for Katy Jobbins and the Permanent Makeup Training Academ
 
 Netlify publishes the `site/` folder (see `netlify.toml`).
 
-- `main` is the live site. Each update uses 15 of the 300 free monthly credits.
-- `staging` is the test version, on its own fixed link. It uses no deploy credits.
+- `main` is the live site, https://katyjobbins.netlify.app. Each update uses 15 of the 300 free monthly credits.
+- `staging` is the test version, https://staging--katyjobbins.netlify.app. It uses no deploy credits.
 - Every pull request gets its own preview link.
 
 Put changes on `staging` first, check them there, then merge them into `main` in one batch.
