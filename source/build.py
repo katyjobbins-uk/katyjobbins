@@ -54,7 +54,7 @@ def page(slug,title,body):
 <div><h2>Katy Jobbins</h2><ul>{"".join(f'<li><a href="{s}.html">{E(N[s])}</a></li>' for s in ['letter','awards','artist'])}<li><a href="{NEWS}">News/Press</a></li><li><a href="https://katyjobbinsmasterclass.com/">Katy Jobbins Masterclass</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>
 <div class="end"><a href="https://permanentmakeuptraining.co.uk/privacy-policy/">Privacy Policy</a><a href="https://permanentmakeuptraining.co.uk/terms-and-conditions/">Terms &amp; Conditions</a><a href="https://www.facebook.com/Permanentmakeuptrainingacademy">Facebook</a><a href="https://www.youtube.com/channel/UCdw0hfzZ6Uc3K2VKwPvPP2g">YouTube</a><a href="https://www.linkedin.com/in/katy-jobbins-0875a246/">LinkedIn</a></div>
 </div></footer><script src="assets/site.js"></script></body></html>'''
-    open(f'../site/{slug}.html','w').write(out)
+    open(f'out/{slug}.html','w').write(out)
 
 def sec(body,c='',id='',head=''): return f'<section class="sec {c}"{f" id={id}" if id else ""}><div class="wrap">{head}{body}</div></section>'
 def head(h,p=''): return f'<div class="head flow"><h2>{h}</h2>{p}</div>'
