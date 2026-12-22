@@ -1,10 +1,10 @@
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--mint:#F8DFCC;--pale:#FFF4EC;--cream:#FFF8F2;--card:#FFFDFA;--radius:18px;--shadow:0 14px 36px rgba(74,37,69,.10);--sage:#709490;--blush:#FEE4DB;--rose:#E3A0A7;--dusty:#D1A7A3;--brown:#98736B;--navy:#4A2545;--bg:#fff;--fg:var(--navy);--ink:var(--navy);--lip:var(--rose);--rule:rgba(74,37,69,.2);--muted:#7A4A5E}
+:root{--tiffany:#81D8D0;--mint:#D6F2EF;--pale:#FFF4EC;--cream:#FFF8F2;--card:#FFFDFA;--radius:18px;--shadow:0 14px 36px rgba(74,37,69,.10);--sage:#709490;--blush:#FEE4DB;--rose:#E3A0A7;--dusty:#D1A7A3;--brown:#98736B;--navy:#4A2545;--bg:#fff;--fg:var(--navy);--ink:var(--navy);--lip:var(--rose);--rule:rgba(74,37,69,.2);--muted:#7A4A5E}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--navy);font:400 1.09rem/1.6 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 .g-mint{--bg:var(--mint)}.g-blush{--bg:var(--blush)}.g-rose{--bg:var(--rose);--lip:var(--blush)}.g-white{--bg:var(--cream)}
-.g-navy{--bg:var(--navy);--fg:var(--pale);--ink:var(--pale);--rule:rgba(255,244,236,.28)}
+.g-navy{--bg:var(--tiffany);--fg:var(--navy);--ink:var(--navy);--rule:rgba(74,37,69,.25);--muted:#3E1F3A}
 .g-mint,.g-blush,.g-rose,.g-navy,.g-white{background:var(--bg);color:var(--fg)}
 .ink{fill:var(--ink)}.lip{fill:var(--lip);transition:fill .35s}
 h1,h2,h3{font-family:Figtree,"Helvetica Neue",Arial,sans-serif;font-weight:600;margin:0;text-wrap:balance;overflow-wrap:break-word;font-variation-settings:'opsz' 26}
@@ -18,7 +18,7 @@ img{max-width:100%;height:auto;display:block}
 .lead{font-size:clamp(1.15rem,1.55vw,1.4rem);line-height:1.5}
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip:focus{border-radius:10px;position:fixed;z-index:99;background:var(--card);padding:12px 18px;top:8px;left:8px}
-:focus-visible{outline:3px solid var(--brown);outline-offset:3px}.g-rose :focus-visible{outline-color:var(--navy)}.g-navy :focus-visible{outline-color:var(--rose)}
+:focus-visible{outline:3px solid var(--brown);outline-offset:3px}.g-rose :focus-visible{outline-color:var(--navy)}.g-navy :focus-visible{outline-color:var(--navy)}
 ::selection{background:var(--rose);color:var(--navy)}
 .in{width:min(1320px,100% - clamp(40px,9vw,150px));margin-inline:auto}
 .btn{border-radius:999px;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:1.5px solid var(--fg);background:var(--fg);color:var(--bg);font:600 1.02rem/1.25 Figtree,Arial,sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:background .2s,color .2s}
@@ -30,7 +30,7 @@ img{max-width:100%;height:auto;display:block}
 .top{position:sticky;top:0;z-index:20}
 .top .in{display:flex;align-items:center;gap:26px;min-height:78px;width:min(1500px,100% - clamp(32px,5vw,90px))}
 .brand,.stats dd,.big blockquote,.canvas b,.choose b,.names,.sign,.hand,.vouch b{font-variation-settings:'opsz' 26}.faq summary,.steps b,.mini,.gallery b,.years .win b{font-variation-settings:'opsz' 16}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;color:inherit}.brand img{width:auto;height:52px;flex:none}.brand .logo-lilac,.g-navy .brand .logo-navy{display:none}.g-navy .brand .logo-lilac{display:block}.brand span{display:flex;flex-direction:column;max-width:11.5em;font:600 1.02rem/1.15 Figtree,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}.brand small{font-size:.8rem;font-weight:500;margin-top:.2rem}.brand b{font-weight:650}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;color:inherit}.brand img{width:auto;height:52px;flex:none}.brand .logo-lilac{display:none}.brand span{display:flex;flex-direction:column;max-width:11.5em;font:600 1.02rem/1.15 Figtree,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}.brand small{font-size:.8rem;font-weight:500;margin-top:.2rem}.brand b{font-weight:650}
 .nav{display:flex;align-items:center;gap:4px}
 .nav>a,.nav summary{padding:12px 13px;font-weight:500;text-decoration:none;cursor:pointer;list-style:none;white-space:nowrap}
 .nav summary::-webkit-details-marker{display:none}
