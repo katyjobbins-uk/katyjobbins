@@ -76,8 +76,8 @@ img.face{object-fit:cover;height:auto}.canvas img.face,.canvas.solo img.face,.ch
 .two:has(.split3),.two:has(>div>.play),.two:has(>div>.canvas.solo){align-items:center}
 .two+.two{margin-top:2rem}.mid{margin-top:64px;align-items:center}
 .narrow .in>*{max-width:760px}
-.list{list-style:none;padding:0;margin:0;max-width:60ch}
-.list li{padding:.72rem 0;border-bottom:1px solid var(--rule)}.list li:first-child{border-top:1px solid var(--rule)}
+.list{list-style:none;padding:0;margin:0;max-width:60ch;display:grid;gap:8px}
+.list li{padding:.75rem 1.1rem;border-radius:10px;background:rgba(255,255,255,.55);border:1px solid rgba(74,54,49,.08);transition:background-color .2s,transform .2s,box-shadow .2s}.list li:hover{background:#F9A8C3;transform:translateX(4px);box-shadow:0 6px 16px rgba(74,54,49,.10)}
 .feats li{padding:1.15rem 0}.feats b{display:block;font:600 clamp(1.2rem,1.6vw,1.4rem)/1.25 Figtree,"Helvetica Neue",Arial,sans-serif;margin-bottom:.35rem;font-variation-settings:'opsz' 16}
 .play+h3{margin-top:1.6rem}.nw{white-space:nowrap}p+.list{margin-top:1.6rem}.stories+.btns{margin-top:1.2rem}
 /* photos cut like Katy's three panel canvases */
@@ -241,3 +241,4 @@ input:not([type=checkbox],[type=radio]){display:block;width:100%;margin-top:6px;
 mark.hl{color:inherit;background:linear-gradient(transparent 38%,#F9A8C3 38% 94%,transparent 94%) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px;animation:hl .7s cubic-bezier(.3,.7,.3,1) forwards;animation-delay:calc(.7s + var(--i)*.75s)}
 @keyframes hl{to{background-size:100% 100%}}
 @media (prefers-reduced-motion:reduce){mark.hl{animation:none;background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){.list li{transition:none}.list li:hover{transform:none}}
