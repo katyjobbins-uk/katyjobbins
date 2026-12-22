@@ -76,6 +76,8 @@ img{max-width:100%;height:auto;display:block}
 .narrow .in>*{max-width:760px}
 .list{list-style:none;padding:0;margin:0;max-width:60ch}
 .list li{padding:.72rem 0;border-bottom:1px solid var(--rule)}.list li:first-child{border-top:1px solid var(--rule)}
+.feats li{padding:1.15rem 0}.feats b{display:block;font:500 clamp(1.35rem,1.8vw,1.6rem)/1.2 Bodoni,serif;margin-bottom:.35rem;font-variation-settings:'opsz' 16}
+.play+h3{margin-top:1.6rem}.nw{white-space:nowrap}p+.list{margin-top:1.6rem}.stories+.btns{margin-top:1.2rem}
 /* photos cut like Katy's three panel canvases */
 .split3 img{width:100%;aspect-ratio:1/1.02;object-fit:cover;-webkit-mask:linear-gradient(90deg,#000 32.3%,transparent 0 33.9%,#000 0 66.1%,transparent 0 67.7%,#000 0);mask:linear-gradient(90deg,#000 32.3%,transparent 0 33.9%,#000 0 66.1%,transparent 0 67.7%,#000 0)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.pair img{width:100%;height:100%;object-fit:cover;max-height:520px}

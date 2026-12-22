@@ -40,6 +40,9 @@ def story(o,vidcard):
     if vidcard:
         return f'<article class="story" data-t="{tags}">{play(o["v"],o["who"]+", "+o["h"])}<h3>{esc(o["h"])}</h3><p class="who">{esc(o["who"])}</p><details><summary>Read more</summary>{"".join(f"<p>{esc(x)}</p>" for x in o["ps"])}</details></article>'
     ps=[x for x in o['ps'] if x.strip()]
+    # written reviews: one pair of quote marks around the whole review
+    if ps and not ps[0].startswith('“') and not re.match(r'\d+ \w+ On:',ps[0]):
+        ps[-1]=re.sub(r'[”"]\.?\s*$','',ps[-1].rstrip());ps[0]='“'+ps[0];ps[-1]+='”'
     return f'<article class="story said" data-t="{tags}"><p class="who">{img(o["im"][:-5],"") if o["im"] else ""}<span>{esc(o["who"])}</span></p>{"".join(f"<p>{esc(x)}</p>" for x in ps)}</article>'
 def stories(tag,n=6,said=3):
     v=[o for o in S['v'] if tag in o['tags']][:n];t=[o for o in S['t'] if tag in o['tags']][:said]
@@ -50,7 +53,7 @@ def form(name,subject,done):
     return f'<form name="{name}" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-done="{html.escape(done,True)}"><input type="hidden" name="form-name" value="{name}"><input type="hidden" name="subject" value="{html.escape(subject,True)}"><p class="sr" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>'
 MSG='<p class="formmsg" role="status"></p>'
 def consult(g='g-mint',f='f3'):
-    return f'''<section class="band {g} ask" id="consultation"><div class="in two"><div><h2>Book your free, no-obligation consultation</h2><p class="lead">Not sure which treatment is right for you? Come and have a relaxed chat with Katy at her private Sussex clinic, over a tea, coffee or herbal. You can talk through the results you’d love to achieve and the options that would suit you best.</p><p>Prefer to talk now? Call {E('01444 300157')}.</p>{face(f,'askface',fit='xMidYMin meet')}</div>
+    return f'''<section class="band {g} ask" id="consultation"><div class="in two"><div><h2>Book your free, <span class="nw">no-obligation</span> consultation</h2><p class="lead">Not sure which treatment is right for you? Come and have a relaxed chat with Katy at her private Sussex clinic, over a tea, coffee or herbal. You can talk through the results you’d love to achieve and the options that would suit you best.</p><p>Prefer to talk now? Call {E('01444 300157')}.</p>{face(f,'askface',fit='xMidYMin meet')}</div>
 {form('consultation','Permanent makeup consultation','Thank you. We’ve got your details and we’ll contact you soon to discuss possible appointment dates.')}<h3>Book a free consultation</h3>{field('Your name','text','name')}{field('Your email','email','email')}{field('Your phone number','tel','tel')}<button class="btn">Request my consultation</button>{MSG}<p class="fine">We’ll contact you soon to discuss possible appointment dates.</p></form></div></section>'''
 def options(h='Download the latest training package options',g='g-blush',what='prices, training locations, who you’ll be training with and your full start-up kit'):
     return f'''<section class="band {g} ask" id="options"><div class="in two"><div><h2>{E(h)}</h2><p class="lead">Enter your name and email and we’ll send you our latest training package options. They include {what}, plus much, much more.</p><p>Alternatively, email {E(MAIL)} with your full name and address and we can pop a printed copy in the post for you to flick through at home.</p></div>
