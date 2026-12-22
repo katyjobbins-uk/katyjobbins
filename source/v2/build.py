@@ -6,11 +6,11 @@ TINTS='<fieldset class="tints"><legend>Try a lip tint</legend>'+''.join(f'<label
 BROW='50 440 470 480';EYE='214 300 418 434';LIP='138 536 340 354'
 def canvases():
     return f'''<div class="canvases"><a class="canvas g-mint" href="treatments.html#brows">{img('c-brows-by-katy','Brows by Katy Jobbins','face')}<span><b>Brows</b>Natural hair simulation or soft powder brows. Replace missing ends, add hairs to sparse areas or give a subtle brow lift.</span></a>
-<a class="canvas g-navy" href="treatments.html#eyes">{img('c-eyeliner-by-katy','Eyeliner by Katy Jobbins','face')}<span><b>Eyes</b>Safe and simple eyeliner, ultra subtle or dark and smokey. It won’t smudge when you swim or go to the gym.</span></a>
+<a class="canvas g-navy" href="treatments.html#eyes">{img('c-eyeliner-result','Permanent eyeliner result','face')}<span><b>Eyes</b>Safe and simple eyeliner, ultra subtle or dark and smokey. It won’t smudge when you swim or go to the gym.</span></a>
 <a class="canvas g-blush" href="treatments.html#lips">{img('c-lip-blush-by-katy','Lip blush by Katy Jobbins','face')}<span><b>Lips</b>A watercolour lip tint, custom blended for your skin tone. It can iron out asymmetries and subtly add volume.</span></a></div>'''
 AUD=[('salon-owners','I’m a salon owner or therapist','Offer a higher end service and earn more money in less time.','g-mint','f1'),('mums','I’m a busy mum','A career that fits around your family, with a full-time wage in part-time hours.','g-blush','f3'),('new-career','I want a new career','Around half our students have no prior beauty experience.','g-rose','s1'),('retraining','I trained elsewhere','Don’t worry, you’re not alone. Get your confidence back with 1 to 1 retraining.','g-navy','f2')]
 CHIMG={'salon-owners':'b-2020-01-salon-owners-2','mums':'b-2020-01-mums-back-to-work','new-career':'b-2020-01-new-careers','retraining':'b-2020-01-trained-elsewhere'}
-TIMG={'brows':('c-brows-by-katy','Brows by Katy Jobbins'),'eyes':('c-eyeliner-by-katy','Eyeliner by Katy Jobbins'),'lips':('c-lip-blush-by-katy','Lip blush by Katy Jobbins')}
+TIMG={'brows':('c-brows-by-katy','Brows by Katy Jobbins'),'eyes':('c-eyeliner-result','Permanent eyeliner result'),'lips':('c-lip-blush-by-katy','Lip blush by Katy Jobbins')}
 def chooser(skip=''): return '<div class="choose">'+''.join(f'<a class="{g}" href="{s}.html">{img(CHIMG[s],"","face")}<span><b>{t}</b>{d}</span></a>' for s,t,d,g,f in AUD if s!=skip)+'</div>'
 def stats(*a): return '<dl class="stats">'+''.join(f'<div><dt>{t}</dt><dd>{n}</dd></div>' for t,n in a)+'</dl>'
 C=lambda n:next(o for o in S['t'] if o['who'].startswith(n))
