@@ -30,7 +30,7 @@ img{max-width:100%;height:auto;display:block}
 .top{position:sticky;top:0;z-index:20}
 .top .in{display:flex;align-items:center;gap:26px;min-height:78px;width:min(1500px,100% - clamp(32px,5vw,90px))}
 .brand,.stats dd,.big blockquote,.canvas b,.choose b,.names,.sign,.hand,.vouch b{font-variation-settings:'opsz' 26}.faq summary,.steps b,.mini,.gallery b,.years .win b{font-variation-settings:'opsz' 16}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;color:inherit}.brand img{width:auto;height:52px;flex:none}.brand .logo-lilac{display:none}.brand span{display:flex;flex-direction:column;max-width:11.5em;font:600 1.02rem/1.15 Figtree,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}.brand small{font-size:.8rem;font-weight:600;margin-top:.2rem;color:var(--purple)}.brand b{font-weight:650}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;color:inherit}.brand img{width:auto;height:52px;flex:none}.brand .logo-lilac{display:none}.brand span{display:flex;flex-direction:column;max-width:11.5em;font:600 1.02rem/1.15 Figtree,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}.brand small{font-size:.8rem;font-weight:600;margin-top:.2rem;color:inherit}.brand b{font-weight:650}
 .nav{display:flex;align-items:center;gap:4px}
 .nav>a,.nav summary{padding:12px 13px;font-weight:500;text-decoration:none;cursor:pointer;list-style:none;white-space:nowrap}
 .nav summary::-webkit-details-marker{display:none}
