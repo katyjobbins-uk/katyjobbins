@@ -216,4 +216,3 @@ input:not([type=checkbox],[type=radio]){display:block;width:100%;margin-top:6px;
 .letter>summary::after{content:"+";font-size:1.4rem;line-height:1}
 .letter[open]>summary::after{content:"2"}
 .letter[open]>summary{margin-bottom:2.4rem}
-.showcase .shelf a{flex-basis:min(420px,84vw)}

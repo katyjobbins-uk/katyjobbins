@@ -169,25 +169,8 @@ page('good-fit','Are we a good fit? | Katy Jobbins','Answers about costs, kit, i
 b=hero('g-blush','What happened after their training?','Watch our student stories and discover why they travel from across the UK and beyond to train 1 to 1 with Katy. Everything here is in their own words.',[btn('Get course options','#options')],'c-reviews-hero','40% center')
 fl=[('all','Everyone'),('salon','Salon and beauty'),('mums','Mums'),('career','New career'),('retrained','Retrained'),('clients','Clients')]
 b+=band('<h2 class="sr">All student and client stories</h2><div class="filter" role="group" aria-label="Filter stories">'+''.join(f'<button data-f="{k}" aria-pressed="{"true" if k=="all" else "false"}">{n}</button>' for k,n in fl)+f'</div><p class="count" aria-live="polite"></p><div class="stories" id="wall">'+''.join(story(o,1) for o in S['v'])+''.join(story(o,0) for o in S['t'])+'</div><p class="morewrap"><button class="btn line" id="more" hidden>Show more stories</button></p>','','stories')
-# one shared header for the "dream students" posters; each poster is cropped below the repeated template top
-J=[('rising-from-the-ashes','Rising from the ashes: how Hannah resurrected her business with permanent makeup amidst the 2020 pandemic turmoil'),
-('prescription-for-passion','Prescription for passion: how Dr. Ellie found fulfillment and success in permanent makeup'),
-('motherhood-motivation','Motherhood motivation: Courtney’s transition from £20 waxes to £10,000 months in permanent makeup'),
-('her-garden-blooms','Her garden blooms: Sian’s garden studio transforms into hotspot for £300-per-client permanent makeovers'),
-('healing-through-reinvention','Healing through reinvention: Dayna’s path from loss to lucrative career in permanent makeup'),
-('from-rags-to-riches','From rags to riches: from scrubbing floors to changing lives, a story of success featured in the Guardian and BBC Radio Oxford'),
-('empowering-mums','Empowering mums: from baking cookies to enhancing beauty, Jo’s inspirational career change in permanent makeup'),
-('defying-doubt','Defying doubt: Emma’s story of taking charge of her career, working hours and finances and thriving in permanent makeup'),
-('cutting-ties','Cutting ties: how Amy transformed from mobile hairdresser to in-demand permanent makeup artist'),
-('corporate-drudgery-to','Corporate drudgery to entrepreneurial success: how a telecommunications sales rep became a fully booked permanent makeup artist'),
-('building-a-new-future','Building a new future: Gemma’s transition from construction to thriving in the beauty industry'),
-('breaking-the-cycle','Breaking the cycle: Nadine’s rise from benefit recipient to award-winning permanent makeup entrepreneur'),
-('beyond-the-spotlight','Beyond the spotlight: Laura’s transformation from dancer to empowerment entrepreneur'),
-('beauty-empire-expansion','Beauty empire expansion: from referring clients to training herself, Hannah and Courtney dominate the permanent makeup scene in their local town'),
-('62-never-too-old','62… never too old: ageless ambition and reinventing retirement, from legal secretary to permanent makeup specialist at 62'),
-('2-months-to-success','2 months to success: from university admin to clinic success, Jade’s remarkable permanent makeup journey in just 2 months'),
-('pumping-iron-to-perfect-brows','Pumping iron to perfect brows: how Tony’s girlfriend’s success led him to a thriving and unexpected permanent makeup career')]
-b+=band('<header class="head"><h2>Showcase of my dream students</h2><p>I’ll transfer the best techniques &amp; skills on the planet using my blueprint to create success. I’ll hold your hand through the entire process.</p><p>Replicate my simple steps and do it in your own personal style just like my other dream students. No matter what your current skill-set or background.</p></header><div class="shelf" tabindex="0" role="group" aria-label="Showcase of my dream students">'+''.join(f'<a href="assets/img/b-2024-03-{j}-story.webp" target="_blank">{img("b-2024-03-"+j+"-story",t)}</a>' for j,t in J)+'</div>','g-mint','','showcase')
+J=['rising-from-the-ashes','prescription-for-passion','motherhood-motivation','her-garden-blooms','healing-through-reinvention','from-rags-to-riches','empowering-mums','defying-doubt','cutting-ties','corporate-drudgery-to','building-a-new-future','breaking-the-cycle','beyond-the-spotlight','beauty-empire-expansion','62-never-too-old','2-months-to-success','pumping-iron-to-perfect-brows']
+b+=band(head('Years later','Follow the success stories to see what happened in the years after their 1 to 1 training with Katy. Tap one to open it.')+'<div class="shelf" tabindex="0" role="group" aria-label="Student journeys">'+''.join(f'<a href="assets/img/b-2024-03-{j}.webp" target="_blank">{img("b-2024-03-"+j,j.replace("-"," ").capitalize())}</a>' for j in J)+'</div>','g-mint')
 b+=band(two('<h2>Handwritten student reviews</h2>'+P('On why they chose to train with the Permanent Makeup Training Academy.')+btns(btn('Read the thank you cards','thank-you-cards-2.html','line')),'<div class="notes">'+''.join(img(n,'Handwritten student review') for n in('b-2020-01-why-choose-us-10-image-940x279','b-2020-03-why-choose-us-6-2','b-2020-01-why-choose-us-101'))+'</div>'),'g-rose')
 page('reviews','Student and client stories | Katy Jobbins','Video and written reviews from students and clients of Katy Jobbins.',b+options(g='g-mint'),'g-blush')
 
