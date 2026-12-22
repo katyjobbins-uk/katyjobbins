@@ -3,7 +3,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--navy);font:400 1.09rem/1.6 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-.g-mint{--bg:var(--mint)}.g-blush{--bg:var(--blush)}.g-rose{--bg:var(--navy);--fg:#fff;--ink:#fff;--rule:rgba(255,255,255,.28);--lip:var(--tiffany)}.g-white{--bg:var(--cream)}
+.g-mint{--bg:var(--mint)}.g-blush{--bg:var(--blush)}.g-rose{--purple:var(--rose);--bg:var(--navy);--fg:#fff;--ink:#fff;--rule:rgba(255,255,255,.28);--lip:var(--tiffany)}.g-white{--bg:var(--cream)}
 .g-navy{--bg:var(--tiffany);--fg:var(--navy);--ink:var(--navy);--rule:rgba(22,36,83,.25);--muted:#162453}
 .g-mint,.g-blush,.g-rose,.g-navy,.g-white{background:var(--bg);color:var(--fg)}
 .ink{fill:var(--ink)}.lip{fill:var(--lip);transition:fill .35s}
@@ -176,12 +176,9 @@ input:not([type=checkbox],[type=radio]){display:block;width:100%;margin-top:6px;
 
 /* Purple and pink highlights */
 .stats dd{color:var(--purple)}
-.g-rose .stats dd{color:var(--rose)}
 .awards b,.feats b{color:var(--purple)}
-.g-rose .feats b{color:var(--rose)}
 .hero.home h1 .nw{color:var(--purple)}
 .nav>a:hover,.nav summary:hover,.nav [aria-current]{text-decoration-color:var(--pink)}
 .said:nth-child(even){background:var(--lilac)}
-.g-rose .said{border-top:4px solid var(--pink)}
 .choose a:hover b{text-decoration-color:var(--pink)}
 ::selection{background:var(--rose);color:var(--navy)}
