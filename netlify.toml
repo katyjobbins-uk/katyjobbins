@@ -1,0 +1,4 @@
+# The pages are already built, so Netlify only has to publish the site folder.
+[build]
+  publish = "site"
+  command = ""

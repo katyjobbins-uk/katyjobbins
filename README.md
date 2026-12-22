@@ -21,6 +21,16 @@ The redesigned website for Katy Jobbins and the Permanent Makeup Training Academ
 - Images: `fetch.py` downloads the originals from the live sites into `source/raw/`, and `conv.py` (needs Pillow) converts them to WebP in `site/assets/img/`.
 - `verify.py` lists any original wording that does not appear in the generated pages.
 
+## Publishing
+
+Netlify publishes the `site/` folder (see `netlify.toml`).
+
+- `main` is the live site. Each update uses 15 of the 300 free monthly credits.
+- `staging` is the test version, on its own fixed link. It uses no deploy credits.
+- Every pull request gets its own preview link.
+
+Put changes on `staging` first, check them there, then merge them into `main` in one batch.
+
 ## Before going live
 
 - The enquiry forms open an email draft. They need connecting to a form or mail service to send directly.
